@@ -26,6 +26,7 @@ const { charges, idempotency, nextChargeId } = require('../store');
 
 router.post('/', (req, res) => {
   // TODO: implement rules 1-3 above. The stub below always charges — remove it.
+  //done
 
   const key = req.headers['idempotency-key'];
 
