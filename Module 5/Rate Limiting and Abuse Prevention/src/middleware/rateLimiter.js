@@ -1,3 +1,4 @@
+
 'use strict';
 // middleware/rateLimiter.js
 //
@@ -23,4 +24,30 @@
 //   const rateLimit = require('express-rate-limit');
 //   module.exports = rateLimit({ ...options });
 
-module.exports = (req, res, next) => next(); // TODO: replace this stub
+const rateLimit = require('express-rate-limit');
+
+module.exports = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  message: 'Too many attempts. Please try again later.'
+});
+
+// TODO: replace this stub
+// Original stub: module.exports = (req, res, next) => next();
+
+/*
+ * TODO: Redis-backed store for multi-instance deployments.
+ *
+ * The default in-memory store maintains separate counters for
+ * each application instance. Behind a load balancer, requests
+ * may reach different instances, bypassing the intended limit.
+ *
+ * Use rate-limit-redis with a shared Redis server and configure
+ * the `store` option with a RedisStore instance.
+ *
+ * This ensures all instances share rate-limit counters and
+ * enforce the same limit per IP.
+ */
