@@ -1,3 +1,4 @@
+
 'use strict';
 
 // ─── YOUR FILE — implement this ───────────────────────────────────────────────
@@ -25,20 +26,40 @@
 const Redis = require('ioredis');
 
 // TODO: create Redis instance
+const redis = new Redis({
+  host: process.env.REDIS_HOST || 'localhost',
+  port: parseInt(process.env.REDIS_PORT || '6379'),
+  lazyConnect: true,
+  maxRetriesPerRequest: 1
+});
 
 // TODO: implement cacheGet
 async function cacheGet(key) {
-  throw new Error('not implemented');
+  try {
+    const value = await redis.get(key);
+    return value === null ? null : JSON.parse(value);
+  } catch (err) {
+    console.error('[cache] GET error:', err.message);
+    return null;
+  }
 }
 
 // TODO: implement cacheSet
 async function cacheSet(key, data, ttlSeconds) {
-  throw new Error('not implemented');
+  try {
+    await redis.set(key, JSON.stringify(data), 'EX', ttlSeconds);
+  } catch (err) {
+    console.error('[cache] SET error:', err.message);
+  }
 }
 
 // TODO: implement cacheDel
 async function cacheDel(key) {
-  throw new Error('not implemented');
+  try {
+    await redis.del(key);
+  } catch (err) {
+    console.error('[cache] DEL error:', err.message);
+  }
 }
 
 module.exports = { cacheGet, cacheSet, cacheDel };
